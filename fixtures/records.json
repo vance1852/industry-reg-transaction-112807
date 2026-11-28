@@ -75,12 +75,29 @@
         "STATUS": 152,
         "GAIN": 64
       },
-      "epoch": 6
+      "epoch": 6,
+      "groupStatus": "unknown"
     }
   ],
   "independent": {
     "target": "R1",
     "field": "exposure",
     "value": 2
-  }
+  },
+  "later": [
+    {
+      "op": "commit",
+      "group": "picture",
+      "result": "not_applied",
+      "epoch": 6
+    },
+    {
+      "op": "observe",
+      "registers": {
+        "STATUS": 152,
+        "GAIN": 64
+      },
+      "epoch": 7
+    }
+  ]
 }
