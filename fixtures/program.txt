@@ -1,0 +1,4 @@
+chip R1 STATUS width 8 { exposure [0..2] rw; alarm [3] w1c; mark [4] read_clear; reserved [5..7] }
+chip R2 STATUS width 8 { shutter [0..2] rw alias exposure; alarm [3] w0c; mark [4] read_clear; reserved [5..7] }
+chip R2 GAIN width 8 { gain [0..3] rw; reserved [4..7] }
+group picture on R2 { shutter; gain }

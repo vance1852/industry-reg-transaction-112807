@@ -1,0 +1,86 @@
+{
+  "targets": {
+    "R1": {
+      "write": [
+        "masked"
+      ],
+      "read": [
+        "ordinary",
+        "observe"
+      ]
+    },
+    "R2": {
+      "write": [
+        "whole",
+        "stage",
+        "commit"
+      ],
+      "read": [
+        "ordinary",
+        "observe"
+      ]
+    },
+    "R2-lite": {
+      "write": [
+        "whole"
+      ],
+      "read": [
+        "ordinary"
+      ]
+    }
+  },
+  "changes": [
+    {
+      "target": "R2",
+      "params": {
+        "exposure": 5,
+        "gain": 3
+      }
+    },
+    {
+      "target": "R2-lite",
+      "params": {
+        "exposure": 2
+      }
+    }
+  ],
+  "events": [
+    {
+      "op": "observe",
+      "registers": {
+        "STATUS": 152,
+        "GAIN": 64
+      },
+      "epoch": 4
+    },
+    {
+      "op": "stage",
+      "field": "shutter",
+      "result": "accepted",
+      "epoch": 4
+    },
+    {
+      "op": "alarm",
+      "epoch": 5
+    },
+    {
+      "op": "stage",
+      "field": "gain",
+      "result": "unknown",
+      "epoch": 5
+    },
+    {
+      "op": "observe",
+      "registers": {
+        "STATUS": 152,
+        "GAIN": 64
+      },
+      "epoch": 6
+    }
+  ],
+  "independent": {
+    "target": "R1",
+    "field": "exposure",
+    "value": 2
+  }
+}
