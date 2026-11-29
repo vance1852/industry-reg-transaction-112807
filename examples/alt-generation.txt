@@ -1,0 +1,5 @@
+# 第三代：字宽 16，曝光 5 位；报警仍是写 1 清除，另有一个读清除的 ready 位。
+chip R3 STATUS width 16 { shutter [0..4] rw; alarm [5] w1c; ready [6] read_clear; reserved [7..15] }
+chip R3 GAIN width 16 { gain [0..5] rw; reserved [6..15] }
+group picture on R3 { shutter; gain }
+alias R3 STATUS exposure as shutter

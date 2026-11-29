@@ -1,0 +1,14 @@
+[
+  {"op":"observe","target":"R2","registers":{"STATUS":152,"GAIN":64},"epoch":4,"label":"班前观察"},
+  {"op":"prepare","target":"R2","params":{"exposure":5,"gain":3},"epoch":4},
+  {"op":"stage","epoch":4},
+  {"op":"alarm","epoch":5,"target":"R2","detail":"新报警"},
+  {"op":"stage","epoch":5},
+  {"op":"ack","result":"unknown","epoch":5},
+  {"op":"readback","target":"R2","registers":{"STATUS":152,"GAIN":64},"epoch":6,"label":"回执未到后的回读"},
+  {"op":"board"},
+  {"op":"commit","group":"picture","result":"not_applied","epoch":6},
+  {"op":"readback","target":"R2","registers":{"STATUS":152,"GAIN":64},"epoch":7,"label":"提交未应用后的回读"},
+  {"op":"rebuild","runId":"run1","epoch":7},
+  {"op":"board"}
+]
